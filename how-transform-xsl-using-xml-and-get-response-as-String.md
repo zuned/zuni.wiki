@@ -1,5 +1,5 @@
 > try {<br/>
->     StringReader reader = new StringReader("<xml>blabla</xml>");<br/>
+>     StringReader reader = new StringReader("lt&;xmlgt&;blablalt&;/xmlgt&;");<br/>
 >     StringWriter writer = new StringWriter();<br/>
 >     TransformerFactory tFactory = TransformerFactory.newInstance();<br/>
 >     Transformer transformer = tFactory.newTransformer(<br/>
