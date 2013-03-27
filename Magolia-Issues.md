@@ -33,4 +33,4 @@ Mar 14, 2013 4:33:43 PM org.apache.catalina.core.StandardWrapperValve invoke
 **I was having same get and post url and after post i am redirecting same get URL**
 issue: no error is given 
 Resolution: added below field in jsp page inside form tag
-> <blossom:pecid-input/>
+> &lt;blossom:pecid-input/&gt;
