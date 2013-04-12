@@ -24,3 +24,5 @@ Caused by: org.hibernate.AnnotationException: Unknown mappedBy in: com.zuni.driv
 
 
 ***
+
+4. org.springframework.orm.hibernate3.HibernateSystemException: **A collection with cascade="all-delete-orphan" was no longer referenced by the owning entity instance**: com.zuni.serviceprovider.domain.ServiceProvider.specialOffers; **nested exception is org.hibernate.HibernateException: A collection with cascade="all-delete-orphan" was no longer referenced by the owning entity instance**: com.zuni.serviceprovider.domain.ServiceProvider.specialOffers
