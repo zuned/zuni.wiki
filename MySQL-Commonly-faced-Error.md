@@ -26,3 +26,34 @@ Caused by: org.hibernate.AnnotationException: Unknown mappedBy in: com.zuni.driv
 ***
 
 4. org.springframework.orm.hibernate3.HibernateSystemException: **A collection with cascade="all-delete-orphan" was no longer referenced by the owning entity instance**: com.zuni.serviceprovider.domain.ServiceProvider.specialOffers; **nested exception is org.hibernate.HibernateException: A collection with cascade="all-delete-orphan" was no longer referenced by the owning entity instance**: com.zuni.serviceprovider.domain.ServiceProvider.specialOffers
+
+
+Fix: the relation ship was @ManytoMany relation ship , and specified CascadeType.ALL <br/> 
+I have removed the cascade.<br/><br/>
+
+The correct way of defining @ManyToMany relationship :<br/>
+<br/>
+@Entity<br/>
+public class **Track** {<br/>
+@Id<br/>
+@Column(name = "TRACK_ID")<br/>
+private Long id;<br/><br/>
+@ManyToMany(mappedBy="compositions")<br/>
+private Set<Composer> composers ;<br/><br/>
+}<br/>
+<br/>
+@Entity<br/>
+public class **Composer **{<br/>
+@Id<br/>
+@Column(name = "COMPOSER_ID")<br/>
+private Long id;<br/><br/>
+@ManyToMany<br/>
+@JoinTable(name="COMPOSER_TRACK",
+joinColumns = { @JoinColumn(name = "COMPOSER_ID") },
+inverseJoinColumns = { @JoinColumn(name = "TRACK_ID") })<br/>
+private Set<Track> compositions;<br/><br/>
+}<br/>
+
+<br/><br/>
+ 
+***
