@@ -20,7 +20,7 @@ Caused by: org.hibernate.AnnotationException: Unknown mappedBy in: com.zuni.driv
 
 ***
 3. If Size of data stored in DB is greated than 1MB than to to insert data in DB we require to do following changes.
-[mysql larg db ](http://dev.mysql.com/doc/refman/5.1/en/packet-too-large.html)
+[mysql large db ](http://dev.mysql.com/doc/refman/5.1/en/packet-too-large.html)
 
 
 ***
