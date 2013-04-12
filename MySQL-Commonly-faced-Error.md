@@ -43,7 +43,7 @@ private Set<Composer> composers ;<br/><br/>
 }<br/>
 <br/>
 @Entity<br/>
-public class **Composer **{<br/>
+public class **Composer** {<br/>
 @Id<br/>
 @Column(name = "COMPOSER_ID")<br/>
 private Long id;<br/><br/>
