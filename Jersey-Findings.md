@@ -123,10 +123,10 @@ org.xml.sax.SAXNotRecognizedException: Feature 'http://javax.xml.XMLConstants/fe
 
 Solution :
 1. Added following line in web.xml
-	<init-param>
-			<param-name>com.sun.jersey.config.feature.DisableXmlSecurity</param-name>
- 			<param-value>true</param-value>
-		</init-param>
+	&lt;init-param&gt;
+	 &lt;param-name&gt;com.sun.jersey.config.feature.DisableXmlSecurity&lt;/param-name&gt;
+ 	 &lt;param-value&gt;true&lt;/param-value&gt;
+	&lt;/init-param&gt;
 <br/><br/>
 2. did mvn dependency:tree
    removed the 
