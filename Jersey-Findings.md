@@ -174,26 +174,25 @@ TO Solve above problem i updated the web.xml as below
 
 <br/>
 Snippet :<br/>
-**<servlet>**<br/>
-		**<servlet-name>jersey-serlvet</servlet-name>**<br/>
-		**<servlet-class>com.sun.jersey.spi.spring.container.servlet.SpringServlet</servlet-class>**<br/>
-		**<init-param>**<br/>
-			**<param-name>com.sun.jersey.config.property.packages</param-name>**<br/>
-			**<param-value>**<br/>
-				**com.hcentive.usermanagement.api.impl,**
-				**com.hcentive.common.error,**
-       			**com.hcentive.common.exception**
-			**</param-value>**<br/>
-		**</init-param>**<br/>
-		**<init-param>**<br/>
-        	**<param-name>com.sun.jersey.api.json.POJOMappingFeature</param-name>**<br/>
-        	**<param-value>true</param-value>**<br/>
-    	**</init-param>**<br/>
-		**<load-on-startup>1</load-on-startup>**<br/>
-	**</servlet>**<br/>
+> **&lt;servlet&gt;**<br/>
+> 		**&lt;servlet-name&gt;jersey-serlvet&lt;/servlet-name&gt;**<br/>
+> 		**&lt;servlet-class&gt;com.sun.jersey.spi.spring.container.servlet.SpringServlet&lt;/servlet-class&gt;**<br/>
+> 		**&lt;init-param&gt;**<br/>
+> 			**&lt;param-name&gt;com.sun.jersey.config.property.packages&lt;/param-name&gt;**<br/>
+> 			**&lt;param-value&gt;**<br/>
+> 				**com.hcentive.usermanagement.api.impl,**
+> 				**com.hcentive.common.error,**
+>        			**com.hcentive.common.exception**
+> 			**&lt;/param-value&gt;**<br/>
+> 		**&lt;/init-param&gt;**<br/>
+> 		**&lt;init-param&gt;**<br/>
+>         	**&lt;param-name&gt;com.sun.jersey.api.json.POJOMappingFeature&lt;/param-name&gt;**<br/>
+>         	**&lt;param-value&gt;true&lt;/param-value&gt;**<br/>
+>     	**&lt;/init-param&gt;**<br/>
+> 		**&lt;load-on-startup&gt;1&lt;/load-on-startup&gt;**<br/>
+> 	**&lt;/servlet&gt;**<br/>
 
 
 <br/>
 
 ***
-
