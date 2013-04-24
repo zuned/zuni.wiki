@@ -134,3 +134,66 @@ INFO]    +- xerces:xmlParserAPIs:jar:2.6.2:compile
 [INFO]    +- xerces:xercesImpl:jar:2.6.2:compile
 
 dependency 
+
+
+
+***
+I was getting below, Error :
+<br/>
+java.lang.Boolean 
+`
+`**javax.ws.rs.WebApplicationException: com.sun.jersey.api.MessageException: A message body writer for Java class java.lang.Boolean, and Java type class java.lang.Boolean, and MIME media type application/xml was not found**
+	at com.sun.jersey.spi.container.ContainerResponse.write(ContainerResponse.java:285) ~[jersey-server-1.16.jar:1.16]
+	at com.sun.jersey.server.impl.application.WebApplicationImpl._handleRequest(WebApplicationImpl.java:1479) [jersey-server-1.16.jar:1.16]
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1391) [jersey-server-1.16.jar:1.16]
+	at com.sun.jersey.server.impl.application.WebApplicationImpl.handleRequest(WebApplicationImpl.java:1381) [jersey-server-1.16.jar:1.16]
+	at com.sun.jersey.spi.container.servlet.WebComponent.service(WebComponent.java:416) [jersey-servlet-1.16.jar:1.16]
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:538) [jersey-servlet-1.16.jar:1.16]
+	at com.sun.jersey.spi.container.servlet.ServletContainer.service(ServletContainer.java:716) [jersey-servlet-1.16.jar:1.16]
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:717) [servlet-api.jar:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:290) [catalina.jar:6.0.32]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:206) [catalina.jar:6.0.32]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:330) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at com.hcentive.usermanagement.api.filter.RequestFilterForDeviceUpdate.doFilterInternal(RequestFilterForDeviceUpdate.java:60) [user-management-impl-1.0.0-SNAPSHOT.jar:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:76) [spring-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:342) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:118) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:84) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:342) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:113) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:342) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:113) [spring-security-web-3.1.2.RELEASE.jar:3.1.2.RELEASE]
+<br/><br/>
+
+TO Solve above problem i updated the web.xml as below
+
+	**<init-param>**<br/>
+        	**<param-name>com.sun.jersey.api.json.POJOMappingFeature</param-name>**<br/>
+        	**<param-value>true</param-value>**<br/>
+    	**</init-param>**<br/><br/>
+
+<br/>
+Snippet :<br/>
+**<servlet>**<br/>
+		**<servlet-name>jersey-serlvet</servlet-name>**<br/>
+		**<servlet-class>com.sun.jersey.spi.spring.container.servlet.SpringServlet</servlet-class>**<br/>
+		**<init-param>**<br/>
+			**<param-name>com.sun.jersey.config.property.packages</param-name>**<br/>
+			**<param-value>**<br/>
+				**com.hcentive.usermanagement.api.impl,**
+				**com.hcentive.common.error,**
+       			**com.hcentive.common.exception**
+			**</param-value>**<br/>
+		**</init-param>**<br/>
+		**<init-param>**<br/>
+        	**<param-name>com.sun.jersey.api.json.POJOMappingFeature</param-name>**<br/>
+        	**<param-value>true</param-value>**<br/>
+    	**</init-param>**<br/>
+		**<load-on-startup>1</load-on-startup>**<br/>
+	**</servlet>**<br/>
+
+
+<br/>
+
+***
+
