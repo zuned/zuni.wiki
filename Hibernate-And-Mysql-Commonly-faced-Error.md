@@ -57,3 +57,17 @@ private Set<Track> compositions;<br/><br/>
 <br/><br/>
  
 ***
+org.springframework.orm.hibernate3.HibernateSystemException: A collection with cascade="all-delete-orphan" was no longer referenced by the owning entity instance: 
+
+This we are setting collection in entity object by this way:
+
+public void setObjects(Set<Object> objs ) {
+ this.objs = objs;
+}
+
+
+**Solution could be **
+public void setObjects(Set<Object> objs ) {
+ this.objs.clear();
+ this.objs.addAll(objs);
+}
