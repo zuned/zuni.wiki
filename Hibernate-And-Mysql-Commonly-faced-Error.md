@@ -71,3 +71,14 @@ public void setObjects(Set<Object> objs ) {
  this.objs.clear();
  this.objs.addAll(objs);
 }
+
+***
+https://hibernate.atlassian.net/browse/HHH-7605
+
+
+**java.lang.IllegalStateException: An entity copy was already assigned to a different entity.**
+
+
+After Making the method transnational issue resolved but still need to analyze why it is happening.
+
+***
