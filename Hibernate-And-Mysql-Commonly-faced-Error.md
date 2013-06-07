@@ -81,4 +81,11 @@ https://hibernate.atlassian.net/browse/HHH-7605
 
 After Making the method transnational issue resolved but still need to analyze why it is happening.
 
+
+The reason for this error is that you have in the object graph that you are trying to persist multiple objects that:
+
+- Have the same persistence identifier (database id)
+- Are not equal (which is either due to having different object identifiers if you haven't overridden equals/hashcode, or have different contents if you have overridden these methods)
+
+Since Hibernate then won't know which of these objects that is the correct representation to be persisted, it throws an exception.
 ***
