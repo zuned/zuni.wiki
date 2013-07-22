@@ -10,7 +10,7 @@ Uninstall all Oracle components using the Oracle Universal Installer (OUI).
 <li>Reboot your machine.</li>
 <li>Delete the "C:\Oracle" directory, or whatever directory is your ORACLE_BASE.</li>
 <li>Delete the "C:\Program Files\Oracle" directory.</li>
-<li>Empty the contents of your "C:\temp" directory.</li>
+<li>Empty the contents of your "C:\app" directory.</li>
 <li>Empty your recycle bin.</li>
 </ol>
 At this point your machine will be as clean of Oracle components as it can be without a complete OS reinstall.
