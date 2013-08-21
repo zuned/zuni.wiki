@@ -49,7 +49,7 @@ would mean 'every 20th minute of the hour, starting at minute three' - or in oth
 
 <p>The '?' character is allowed for the day-of-month and day-of-week fields. It is used to specify "no specific
 value". This is useful when you need to specify something in one of the two fields, but not the other. See the examples
-below (and CronTrigger JavaDoc) for clarification.</p>
+below (and <a href='http://quartz-scheduler.org/api/2.0.0/org/quartz/CronTrigger.html'>CronTrigger JavaDoc</a>) for clarification.</p>
 
 <p>The 'L' character is allowed for the day-of-month and day-of-week fields. This character is short-hand for
 "last", but it has different meaning in each of the two fields. For example, the value "L" in the day-of-month field
