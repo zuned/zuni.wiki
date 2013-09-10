@@ -89,3 +89,44 @@ The reason for this error is that you have in the object graph that you are tryi
 
 Since Hibernate then won't know which of these objects that is the correct representation to be persisted, it throws an exception.
 ***
+
+
+<br/>
+Caused by: java.lang.IllegalStateException: An entity copy was already assigned to a different entity.<br/>
+	at org.hibernate.event.internal.EventCache.put(EventCache.java:184)<br/>
+	at org.hibernate.event.internal.DefaultMergeEventListener.entityIsPersistent(DefaultMergeEventListener.java:181)<br/>
+	at org.hibernate.event.internal.DefaultMergeEventListener.onMerge(DefaultMergeEventListener.java:157)<br/>
+	at org.hibernate.internal.SessionImpl.fireMerge(SessionImpl.java:914)<br/>
+	at org.hibernate.internal.SessionImpl.merge(SessionImpl.java:896)<br/>
+	at org.hibernate.engine.spi.CascadingAction$6.cascade(CascadingAction.java:288)<br/>
+	at org.hibernate.engine.internal.Cascade.cascadeToOne(Cascade.java:380)<br/>
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:323)<br/>
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:208)<br/>
+	at org.hibernate.engine.internal.Cascade.cascadeCollectionElements(Cascade.java:409)<br/>
+	at org.hibernate.engine.internal.Cascade.cascadeCollection(Cascade.java:350)<br/>
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:326)<br/>
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:208)<br/>
+	at org.hibernate.engine.internal.Cascade.cascade(Cascade.java:165)<br/>
+	at org.hibernate.event.internal.DefaultMergeEventListener.cascadeOnMerge(DefaultMergeEventListener.java:439)
+	at <br/>org.hibernate.event.internal.DefaultMergeEventListener.entityIsPersistent(DefaultMergeEventListener.java:183)
+	at org.hibernate.event.internal.DefaultMergeEventListener.onMerge(DefaultMergeEventListener.java:157)<br/>
+	at org.hibernate.event.internal.DefaultMergeEventListener.onMerge(DefaultMergeEventListener.java:76)<br/>
+	at org.hibernate.internal.SessionImpl.fireMerge(SessionImpl.java:904)<br/>
+	at org.hibernate.internal.SessionImpl.merge(SessionImpl.java:888)<br/>
+	at org.hibernate.internal.SessionImpl.merge(SessionImpl.java:892)<br/>
+	at org.hibernate.ejb.AbstractEntityManagerImpl.merge(AbstractEntityManagerImpl.java:879)
+	at sun.reflect.GeneratedMethodAccessor422.invoke(Unknown Source)<br/>
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)<br/>
+	at java.lang.reflect.Method.invoke(Unknown Source)<br/>
+	at org.springframework.orm.jpa.ExtendedEntityManagerCreator$ExtendedEntityManagerInvocationHandler.invoke(ExtendedEntityManagerCreator.java:365)<br/>
+	at com.sun.proxy.$Proxy64.merge(Unknown Source)
+	at sun.reflect.GeneratedMethodAccessor422.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.lang.reflect.Method.invoke(Unknown Source)
+	at <br/>org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityManagerInvocationHandler.invoke(SharedEntityManagerCreator.java:240)
+	at com.sun.proxy.$Proxy64.merge(Unknown Source)
+	at<br/> org.springframework.data.jpa.repository.support.SimpleJpaRepository.save(SimpleJpaRepository.java:344)
+<br/><br/>
+
+
+<strong>Issue Was :</strong>
