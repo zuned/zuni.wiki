@@ -16,3 +16,5 @@ The first way is to use @FetchMode(FetchMode.SUBSELECT) annotation on your attri
 <br/><br/>
 <p>The other way is to set fetch modes for relationships when you build your query. I prefer this way, because I can customize the query to my needs and I don't have to use SUBSELECTS to all queries.
 </p>
+
+[Hibernate Doc](http://docs.jboss.org/hibernate/orm/3.3/reference/en/html/queryhql.html)
