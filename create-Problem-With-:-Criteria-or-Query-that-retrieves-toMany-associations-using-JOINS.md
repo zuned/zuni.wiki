@@ -1,6 +1,10 @@
 1. duplicate rows was coming
 2. to solve this i used DISTINCT_ROOT_ENTITY -> now unique entities was commit but the issue was count was not correct.
-3. to solve this i used FetchMode.SUBSELECT
+3. to solve this i used FetchMode.SELECT
+
+or 
+we can write sub-query to solve this problem.
+
 Now  issue was
 
 <p>
