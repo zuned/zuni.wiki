@@ -152,9 +152,9 @@ at org.hibernate.engine.spi.CascadingAction$8.noCascade(CascadingAction.java:380
 
 <p>
 <strong>Ans:</strong>
-<div>I was trying to fetch the data from database in the session where already one of unsaved entity is available</div>
+<div>I was trying to fetch the data from database in the session where already one of entity is available is in persistent context but commit was not executed. So preventing to retrieve stale data ,hibernate execute auto flush. </div>
 
-Because the docummentation for FlushMode says
+Because the documentation for FlushMode says
 <pre>
 The Session is sometimes flushed before query execution in order to ensure that queries never return stale state. This is the default flush mode.
 </pre>
