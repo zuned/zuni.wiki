@@ -130,3 +130,33 @@ Caused by: java.lang.IllegalStateException: An entity copy was already assigned 
 
 
 <strong>Issue Was :</strong>
+
+<hr/>
+<strong>object references an unsaved transient instance - save the transient instance before flushing</strong>
+
+<pre>
+at org.hibernate.engine.spi.CascadingAction$8.noCascade(CascadingAction.java:380)
+	at org.hibernate.engine.internal.Cascade.cascade(Cascade.java:176)
+	at org.hibernate.event.internal.AbstractSaveEventListener.cascadeBeforeSave(AbstractSaveEventListener.java:423)
+	at org.hibernate.event.internal.DefaultPersistEventListener.justCascade(DefaultPersistEventListener.java:190)
+	at org.hibernate.event.internal.DefaultPersistEventListener.entityIsPersistent(DefaultPersistEventListener.java:183)
+	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:147)
+	at org.hibernate.internal.SessionImpl.firePersistOnFlush(SessionImpl.java:870)
+	at org.hibernate.internal.SessionImpl.persistOnFlush(SessionImpl.java:863)
+	at org.hibernate.engine.spi.CascadingAction$8.cascade(CascadingAction.java:346)
+	at org.hibernate.engine.internal.Cascade.cascadeToOne(Cascade.java:380)
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:323)
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:208)
+	at org.hibernate.engine.internal.Cascade.cascade(Cascade.java:165)
+</pre>
+
+<p>
+<strong>Ans:</strong>
+<div>I was trying to fetch the data from database in the session where already one of unsaved entity is available</div>
+
+Because the docummentation for FlushMode says
+<pre>
+The Session is sometimes flushed before query execution in order to ensure that queries never return stale state. This is the default flush mode.
+</pre>
+So, auto doesn't mean what you think it means. The name is, arguably, badly chosen, but it doesn't mean a flush is made after each session operation. It's thus not similar to JDBC's autocommit, which makes a commit after ever JDBC statement.
+</p>
