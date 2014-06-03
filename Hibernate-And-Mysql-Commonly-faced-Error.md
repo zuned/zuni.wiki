@@ -165,3 +165,6 @@ So, auto doesn't mean what you think it means. The name is, arguably, badly chos
 <b>detached entity passed to persist:..</b>
 
 [Detached entity passed to peristent](http://stackoverflow.com/questions/2441598/detached-entity-passed-to-persist-error-with-jpa-ejb-code)
+<p>
+However, persist operation is intended for brand new transient objects and it fails if id is already assigned. In your case you probably want to call saveOrUpdate instead of persist.
+</p>
