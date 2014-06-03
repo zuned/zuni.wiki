@@ -160,3 +160,8 @@ The Session is sometimes flushed before query execution in order to ensure that 
 </pre>
 So, auto doesn't mean what you think it means. The name is, arguably, badly chosen, but it doesn't mean a flush is made after each session operation. It's thus not similar to JDBC's autocommit, which makes a commit after ever JDBC statement.
 </p>
+
+
+<b>detached entity passed to persist:..</b>
+
+[Detached entity passed to peristent](http://stackoverflow.com/questions/2441598/detached-entity-passed-to-persist-error-with-jpa-ejb-code)
