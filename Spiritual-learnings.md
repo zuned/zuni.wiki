@@ -1,0 +1,1 @@
+[Good Phrases](http://campus.udayton.edu/~msa/60verses.htm)
