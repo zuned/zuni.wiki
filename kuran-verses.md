@@ -1,0 +1,1 @@
+![http://campus.udayton.edu/~msa/60verses.htm](http://campus.udayton.edu/~msa/60verses.htm)
