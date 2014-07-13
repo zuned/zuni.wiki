@@ -259,3 +259,5 @@ No match found.
 <pre>Matcher matcher = pattern.matcher(console.readLine("Enter input string to search: "));</pre>
 <p>Note pattern object is used to retrieve matcher object, pattern object will take input as String to match against regular expression.</p>	
 <pre>matcher.find()</pre>
+
+[Regular Expression Examples](http://www.mkyong.com/tutorials/java-regular-expression-tutorials/)
