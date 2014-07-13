@@ -260,5 +260,9 @@ No match found.
 <p>Note pattern object is used to retrieve matcher object, pattern object will take input as String to match against regular expression.</p>	
 <pre>matcher.find()</pre>
 
+<p>
 [Regular Expression Examples](http://www.mkyong.com/tutorials/java-regular-expression-tutorials/)
+</p>
+<p>
 [Another Good Tutorial](http://ocpsoft.org/opensource/guide-to-regular-expressions-in-java-part-1/)
+</p>
