@@ -7,3 +7,4 @@
 7. Facade design pattern
 8. Adapter design pattern
 9. Observer design pattern
+7. [ORM anti-patterns](http://www.mehdi-khalili.com/orm-anti-patterns-part-4-persistence-domain-model) 
