@@ -1,0 +1,1 @@
+[Soap Mocking](http://www.soapui.org/soap-mocking/creating-dynamic-mockservices.html)
