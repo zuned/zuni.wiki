@@ -1,3 +1,17 @@
+<pre>
+
+SQL> select dbms_xdb.gethttpport from dual;
+GETHTTPPORT
+-----------
+       8080
+
+SQL> exec dbms_xdb.sethttpport('8081');
+PL/SQL procedure successfully completed.
+
+SQL> commit;
+Commit complete.
+
+</pre>
 <div class="sect2"><!-- infolevel="all" infotype="General" -->
 <h3 class="sect2">Changing the Listener Po<a id="sthref78" name="sthref78"></a>rt Number for HTTP Connection Requests</h3>
 <p>If you change the listener port number for HTTP connection requests, you must ensure that all future HTTP connection requests use the new port number.</p>
