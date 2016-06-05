@@ -8,9 +8,6 @@ Welcome to the zuni wiki!
       <strong><a href="/zuned/zuni/wiki/@Override-giving-error-in-eclipse" class="wiki-page-link">@Override giving error in eclipse</a></strong>
     </li>
     <li>
-      <strong><a href="/zuned/zuni/wiki/Abstract-Factory-Design-Pattern" class="wiki-page-link">Abstract Factory Design Pattern</a></strong>
-    </li>
-    <li>
       <strong><a href="/zuned/zuni/wiki/Advance-Hibernate-FAQ" class="wiki-page-link">Advance Hibernate FAQ</a></strong>
     </li>
     <li>
@@ -36,9 +33,6 @@ Welcome to the zuni wiki!
     </li>
     <li>
       <strong><a href="/zuned/zuni/wiki/Error-406-:-Not-acceptable" class="wiki-page-link">Error 406 : Not acceptable</a></strong>
-    </li>
-    <li>
-      <strong><a href="/zuned/zuni/wiki/Factory-Design-Pattern" class="wiki-page-link">Factory Design Pattern</a></strong>
     </li>
     <li>
       <strong><a href="/zuned/zuni/wiki/Findings" class="wiki-page-link">Findings</a></strong>
