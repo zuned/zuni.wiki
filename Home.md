@@ -98,12 +98,6 @@ Welcome to the zuni wiki!
       <strong><a href="/zuned/zuni/wiki/Software-Life-Cycle" class="wiki-page-link">Software Life Cycle</a></strong>
     </li>
     <li class="wiki-more-pages">
-      <strong><a href="/zuned/zuni/wiki/Spiritual-learning" class="wiki-page-link">Spiritual learning</a></strong>
-    </li>
-    <li class="wiki-more-pages">
-      <strong><a href="/zuned/zuni/wiki/Spiritual-learnings" class="wiki-page-link">Spiritual learnings</a></strong>
-    </li>
-    <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/Spring-RestClient-For-Https---How-to-handle-apache-SSL-Certificate" class="wiki-page-link">Spring RestClient For Https   How to handle apache SSL Certificate</a></strong>
     </li>
     <li class="wiki-more-pages">
