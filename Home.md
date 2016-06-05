@@ -71,9 +71,6 @@ Welcome to the zuni wiki!
       <strong><a href="/zuned/zuni/wiki/Jersey-Findings" class="wiki-page-link">Jersey Findings</a></strong>
     </li>
     <li class="wiki-more-pages">
-      <strong><a href="/zuned/zuni/wiki/kuran-verses" class="wiki-page-link">kuran verses</a></strong>
-    </li>
-    <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/Magolia-Issues" class="wiki-page-link">Magolia Issues</a></strong>
     </li>
     <li class="wiki-more-pages">
