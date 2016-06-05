@@ -85,9 +85,7 @@ Welcome to the zuni wiki!
     <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/Quartz-Cron-Expression" class="wiki-page-link">Quartz Cron Expression</a></strong>
     </li>
-    <li class="wiki-more-pages">
-      <strong><a href="/zuned/zuni/wiki/Singleton-Design-pattern" class="wiki-page-link">Singleton Design pattern</a></strong>
-    </li>
+
     <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/Soap-Mocking" class="wiki-page-link">Soap Mocking</a></strong>
     </li>
@@ -96,9 +94,6 @@ Welcome to the zuni wiki!
     </li>
     <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/Spring-RestClient-For-Https---How-to-handle-apache-SSL-Certificate" class="wiki-page-link">Spring RestClient For Https   How to handle apache SSL Certificate</a></strong>
-    </li>
-    <li class="wiki-more-pages">
-      <strong><a href="/zuned/zuni/wiki/Strategy-Pattern" class="wiki-page-link">Strategy Pattern</a></strong>
     </li>
     <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/synchronous-and-Asynchronous-Spring-Observer-Pattern" class="wiki-page-link">synchronous and Asynchronous Spring Observer Pattern</a></strong>
