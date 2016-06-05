@@ -15,3 +15,17 @@ public class Ticket implements Serializable {
     ... //no bidir
 }         
 </pre>
+
+<p>Now to save entity :: </p>
+<pre>
+customer.setTickets(null);
+customerRepository.save(customer);
+customer.setTickets(Lists.newArrayList(new Ticket(), new Ticket ()));
+customer.getTickets().forEach(ticket->{
+ticket.setCustomerId(customer.getId());
+});
+ticketRepository.save(customer.getTickets());
+</pre>
+
+[Hibernate tutorial](http://docs.jboss.org/hibernate/stable/annotations/reference/en/html_single/#entity-mapping-association-collections)
+[StackRefernce](http://stackoverflow.com/questions/27885302/onetomany-unidirectional-mapping-in-hibernate-issue-setting-foreign-key-in-refe)
