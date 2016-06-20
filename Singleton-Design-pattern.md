@@ -86,5 +86,5 @@ public class ClassicSingleton {
 	}
 </pre>
 <p>This is also called <strong>Eager instantiation</strong> Means the Object created at time of class loading </p>
+[To Further deep study refer click here](http://www.javaworld.com/article/2073352/core-java/simply-singleton.html?page=2)
 
-<a herf='http://www.javaworld.com/article/2073352/core-java/simply-singleton.html?page=2'>To Further deep study refer click here <a>
