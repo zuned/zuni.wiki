@@ -98,5 +98,7 @@ Welcome to the zuni wiki!
     <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/Use-sysdate-for-start-and-end-of-previous-month-and-year" class="wiki-page-link">Use sysdate for start and end of previous month and year</a></strong>
     </li>
-   
+   <li class="wiki-more-pages">
+      <strong><a href="/zuned/zuni/wiki/JMS-RabbitMQ-configuration" class="wiki-page-link">RabbitMQ Spring Config</a></strong>
+    </li>
   </ul>
