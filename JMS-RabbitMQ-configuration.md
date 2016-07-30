@@ -59,3 +59,35 @@ RabbitMQ Configuriaton
 	`</bean>`
 		
 `<bean id="jsonObjectMapper" class="org.codehaus.jackson.map.ObjectMapper" />`
+
+
+
+
+package com.hcentive.event.jms.subscriber;
+
+`import org.slf4j.Logger;`
+`import org.slf4j.LoggerFactory;`
+`import org.springframework.amqp.core.Message;`
+`import org.springframework.amqp.core.MessageListener;`
+`import org.springframework.amqp.support.converter.MessageConverter;`
+`import org.springframework.beans.factory.annotation.Autowired;`
+
+`public class PlanRateCacheUpdateSubscriber implements  MessageListener {`
+	`private static final Logger logger = LoggerFactory.getLogger(PlanRateCacheUpdateSubscriber.class);`
+	`private MessageConverter messageConverter;`
+	
+	`@Override`
+	`public void onMessage(Message message) {`
+		`PlanRateCacheMessage cacheMessage = (PlanRateCacheMessage) messageConverter.fromMessage(message);`
+`//DO Somthing`
+	     `logger.info("Subscriber received message----->"+cacheMessage.toString());`
+	`}`
+
+	`public MessageConverter getMessageConverter() {`
+		`return messageConverter;`
+	`}`
+
+	`public void setMessageConverter(MessageConverter messageConverter) {`
+		`this.messageConverter = messageConverter;`
+	`}`
+`}`
