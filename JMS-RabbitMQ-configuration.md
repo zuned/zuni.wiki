@@ -40,3 +40,22 @@ RabbitMQ Configuriaton
 	`<bean id="serializerMessageConverter"`
 		`class="org.springframework.amqp.support.converter.SerializerMessageConverter">`
 	`</bean>`
+
+<!-- glue the listener and PlanCacheQueue to the container -->
+	`	<rabbit:listener-container id="cacheListenerContainer"`
+			`connection-factory="connectionFactory"`
+			`auto-startup="#{exchangeConfigDetailService.getValue('jms.rabbitMQ.listener.auto.startUp')}">`
+			`<rabbit:listener ref="planCacheListener" queues="cacheQueue" />`
+		`</rabbit:listener-container>`
+
+`<bean id="planCacheListener"`
+			`class="com.event.jms.subscriber.PlanRateCacheUpdateSubscriber">`
+			`<property name="messageConverter" ref="messageConverter"></property>`
+		`</bean>`
+
+`<bean id="messageConverter"`
+		`class="org.springframework.amqp.support.converter.JsonMessageConverter">`
+		`<property name="jsonObjectMapper" ref="jsonObjectMapper" />`
+	`</bean>`
+		
+`<bean id="jsonObjectMapper" class="org.codehaus.jackson.map.ObjectMapper" />`
