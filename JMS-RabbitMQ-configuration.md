@@ -12,3 +12,31 @@ RabbitMQ Configuriaton
 <!-- obtain admin rights to create the exchange -->
 `	<rabbit:admin connection-factory="connectionFactory" />`
 
+<!-- create a bean which can send message to the ${exchange} -->
+	`<rabbit:template id="jmsTemplate" connection-factory="connectionFactory"`
+		`exchange="cacheExchange" />`
+
+`<rabbit:fanout-exchange name="cacheExchange"`
+		`durable="true" auto-delete="false">`
+		`<rabbit:bindings>`
+			`<rabbit:binding queue="cacheQueue"></rabbit:binding>`
+		`</rabbit:bindings>`
+	`</rabbit:fanout-exchange>`
+
+<!-- Create PlanCacheQueue queue -->
+	`<rabbit:queue id="cacheQueue">`
+		`<rabbit:queue-arguments>`
+			`<entry key="x-message-ttl">`
+				`<value type="java.lang.Long">#{exchangeConfigDetailService.getValue('jms.rabbitMQ.message.retry.timeInMilliseconds')}`
+				`</value>`
+			`</entry>`
+		`</rabbit:queue-arguments>`
+	`</rabbit:queue>`
+
+`<bean id="fileCenterJMSPublisher" class="com.event.jms.publisher.JMSPublisherImpl">`
+		`<property name="messageConverter" ref="serializerMessageConverter"></property>`
+	`</bean>`
+
+	`<bean id="serializerMessageConverter"`
+		`class="org.springframework.amqp.support.converter.SerializerMessageConverter">`
+	`</bean>`
