@@ -92,3 +92,66 @@ package com.event.jms.subscriber;
 	`}`
 `}`
 </pre>
+
+
+<pre>
+package com.event.jms.publisher;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.AmqpConnectException;
+import org.springframework.amqp.AmqpIOException;
+import org.springframework.amqp.core.AmqpTemplate;
+import org.springframework.amqp.core.Message;
+import org.springframework.amqp.core.MessageProperties;
+import org.springframework.amqp.support.converter.MessageConverter;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import com.common.event.message.EventMessage;
+import com.common.event.publisher.JMSPublisher;
+
+@Component(value="jmsPublisher")
+public class JMSPublisherImpl implements JMSPublisher{
+	
+	private static final Logger logger = LoggerFactory.getLogger(JMSPublisherImpl.class);
+	
+	@Autowired
+	private AmqpTemplate  jmsTemplate;
+	
+	@Autowired
+	private AmqpTemplate notificationTemplate;
+	
+	@Autowired
+	private MessageConverter messageConverter;
+
+	@Override
+	public void publish(EventMessage message) {
+		try{
+			Message finalMessage = messageConverter.toMessage(message, new MessageProperties());
+			jmsTemplate.send(finalMessage);
+		}
+		catch(AmqpConnectException ace){
+			logger.error("Connection Exception logger stack trace" + ace);
+		}
+		catch(AmqpIOException ioe){
+			logger.error("IO Exception logger stack trace" + ioe);
+		}
+		catch(Exception e){
+			logger.error("Exception logger stack trace" + e);
+		}
+	}
+
+	@Override
+	public void publish(String routingKey, EventMessage message) {
+			Message finalMessage = messageConverter.toMessage(message, new MessageProperties());
+			notificationTemplate.send(routingKey, finalMessage);
+			
+	}
+
+	public void setMessageConverter(MessageConverter messageConverter) {
+		this.messageConverter = messageConverter;
+	}
+
+}
+</pre>
