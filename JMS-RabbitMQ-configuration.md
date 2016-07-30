@@ -62,8 +62,8 @@ RabbitMQ Configuriaton
 
 
 
-
-package com.hcentive.event.jms.subscriber;
+<pre>
+package com.event.jms.subscriber;
 
 `import org.slf4j.Logger;`
 `import org.slf4j.LoggerFactory;`
@@ -91,3 +91,4 @@ package com.hcentive.event.jms.subscriber;
 		`this.messageConverter = messageConverter;`
 	`}`
 `}`
+</pre>
