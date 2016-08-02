@@ -10,3 +10,4 @@ https://www.rabbitmq.com/install-windows-manual.html
 * Set RABBITMQ_SERVER And Path variable
 * rabbitmq-plugins enable rabbitmq_management
 * [RabbitMQAdminConsolde](http://localhost:15672/#/)
+* guest/guest
