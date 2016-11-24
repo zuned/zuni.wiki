@@ -1,0 +1,1 @@
+[https://oracle-base.com/articles/misc/string-aggregation-techniques](Oracle Different ways to concatenate string. )
