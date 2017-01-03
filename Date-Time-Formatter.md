@@ -1,3 +1,4 @@
+<pre>
 Letter   Date or Time Component   Presentation       Examples
 G        Era designator             Text                AD
 y        Year                       Year                1996;    96
@@ -18,3 +19,4 @@ s        Second in minute           Number               55
 S        Millisecond                Number               978
 z        Time zone                   General time zone   Pacific Standard Time; PST; GMT-08:00
 Z        Time zone                  RFC 822 time zone   -0800
+</pre>
