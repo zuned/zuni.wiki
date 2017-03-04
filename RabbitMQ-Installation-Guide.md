@@ -9,5 +9,6 @@ https://www.rabbitmq.com/install-windows-manual.html
 * Install rabbitMQ Server Download [rabbitMQ Server](https://www.rabbitmq.com/install-windows-manual.html)
 * Set RABBITMQ_SERVER And Path variable
 * rabbitmq-plugins enable rabbitmq_management
+* rabbitmq-server start
 * [RabbitMQAdminConsolde](http://localhost:15672/#/)
 * guest/guest
