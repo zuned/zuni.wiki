@@ -1,1 +1,0 @@
-http://ci.apache.org/projects/openjpa/trunk/docbook/manual/jpa_overview_meta_field.html#jpa_overview_meta_cascade[cascade Type](http://ci.apache.org/projects/openjpa/trunk/docbook/manual/jpa_overview_meta_field.html#jpa_overview_meta_cascade)
