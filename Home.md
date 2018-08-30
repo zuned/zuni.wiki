@@ -43,9 +43,7 @@ Welcome to the zuni wiki!
     <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/Hibernate-Cascade-Types" class="wiki-page-link">Hibernate Cascade Types</a></strong>
     </li>
-    <li class="wiki-more-pages">
-      <strong><a href="/zuned/zuni/wiki/Hibernate-Object-Assosiation---One-to-many-Unidirectional-Without-Join-Table" class="wiki-page-link">Hibernate Object Assosiation   One to many Unidirectional Without Join Table</a></strong>
-    </li>
+    
     <li class="wiki-more-pages">
       <strong><a href="/zuned/zuni/wiki/how-to-crack-password-of-XLS---version-2007-or-low" class="wiki-page-link">how to crack password of XLS   version 2007 or low</a></strong>
     </li>
