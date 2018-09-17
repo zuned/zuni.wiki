@@ -59,7 +59,7 @@ The following example will cascade the remove operation to the orphaned customer
 public List<Order> getOrders() { ... }
 </pre>
 
-##Self Join
+## Self Join
 
 Employee mANAGER unidirectional
 <pre>
