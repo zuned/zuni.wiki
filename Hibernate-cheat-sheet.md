@@ -60,6 +60,8 @@ public List<Order> getOrders() { ... }
 </pre>
 
 ##Self Join
+
+Employee mANAGER unidirectional
 <pre>
 CREATE TABLE `employee` (
 	`employee_id` BIGINT(10) NOT NULL AUTO_INCREMENT,
@@ -86,6 +88,24 @@ public class Employee {
         @ManyToOne
 	@JoinColumn(name="manager_id")
 	private Employee manager;
+        ......
+}
+</pre>
+Employee Manager bi directional
+<pre>
+@Entity
+@Table(name="EMPLOYEE")
+public class Employee {
+	
+	@Id
+	@Column(name="EMPLOYEE_ID")
+	@GeneratedValue
+	private Long employeeId;
+       
+        ....
+        @ManyToOne
+	@JoinColumn(name="manager_id")
+	private Employee manager;
 
         .....
         @OneToMany(mappedBy="manager")
@@ -93,4 +113,28 @@ public class Employee {
         
         ......
 }
+
+</pre>
+Employee and all his subordinate teammates
+<pre>
+@Entity
+@Table(name="EMPLOYEE")
+public class Employee {
+	
+	@Id
+	@Column(name="EMPLOYEE_ID")
+	@GeneratedValue
+	private Long employeeId;
+       
+        ....
+        @Column(name="manager_id", insertable=false, updatable=false)
+        private Long managerId;
+
+        .....
+        @OneToMany(mappedBy="manager")
+	private Set<Employee> subordinates = new HashSet<Employee>();
+        
+        ......
+}
+
 </pre>
