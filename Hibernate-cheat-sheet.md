@@ -58,3 +58,39 @@ The following example will cascade the remove operation to the orphaned customer
 @OneToMany(mappedBy="customer", orphanRemoval="true")
 public List<Order> getOrders() { ... }
 </pre>
+
+##Self Join
+<pre>
+CREATE TABLE `employee` (
+	`employee_id` BIGINT(10) NOT NULL AUTO_INCREMENT,
+	`firstname` VARCHAR(50) NULL DEFAULT NULL,
+	`lastname` VARCHAR(50) NULL DEFAULT NULL,
+	`manager_id` BIGINT(20) NULL DEFAULT NULL,
+	PRIMARY KEY (`employee_id`),
+	CONSTRAINT `FK_MANAGER` FOREIGN KEY (`manager_id`) REFERENCES `employee` (`employee_id`)
+)
+
+@Entity
+@Table(name="EMPLOYEE")
+public class Employee {
+	
+	@Id
+	@Column(name="EMPLOYEE_ID")
+	@GeneratedValue
+	private Long employeeId;
+       
+        ....
+        @Column(name="manager_id", insertable=false, updatable=false)
+        private Long managerId;
+
+        @ManyToOne
+	@JoinColumn(name="manager_id")
+	private Employee manager;
+
+        .....
+        @OneToMany(mappedBy="manager")
+	private Set<Employee> subordinates = new HashSet<Employee>();
+        
+        ......
+}
+</pre>
